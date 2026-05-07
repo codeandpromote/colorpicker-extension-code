@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Best Color Picker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="header-logo">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z" fill="url(#logoGrad)"/>
+        <path d="M15.5 11c.83 0 1.5-.67 1.5-1.5S16.33 8 15.5 8 14 8.67 14 9.5s.67 1.5 1.5 1.5zM8.5 11c.83 0 1.5-.67 1.5-1.5S9.33 8 8.5 8 7 8.67 7 9.5 7.67 11 8.5 11zM12 17.5c2.33 0 4.31-1.46 5.11-3.5H6.89c.8 2.04 2.78 3.5 5.11 3.5z" fill="#06060F" opacity="0.85"/>
+        <defs>
+          <linearGradient id="logoGrad" x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#F5C842"/>
+            <stop offset="100%" stop-color="#C9843A"/>
+          </linearGradient>
+        </defs>
+      </svg>
+    </div>
+    <div class="header-title">
+      <span class="brand-name">BEST COLOR PICKER</span>
+    </div>
+    <div class="header-actions">
+      <button class="icon-btn" id="btnSettings" title="Settings">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Navigation Tabs -->
+  <nav class="main-tabs">
+    <button class="tab-btn active" data-tab="picker">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/></svg>
+      Picker
+    </button>
+    <button class="tab-btn" data-tab="palette">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="3" width="4" height="4" rx="1"/><rect x="10" y="3" width="4" height="4" rx="1"/><rect x="17" y="3" width="4" height="4" rx="1"/><rect x="3" y="10" width="4" height="4" rx="1"/><rect x="10" y="10" width="4" height="4" rx="1"/><rect x="17" y="10" width="4" height="4" rx="1"/></svg>
+      Palette
+    </button>
+    <button class="tab-btn" data-tab="gradient">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="7" width="18" height="10" rx="2"/><line x1="7" y1="7" x2="7" y2="17"/><line x1="12" y1="7" x2="12" y2="17"/><line x1="17" y1="7" x2="17" y2="17"/></svg>
+      Gradient
+    </button>
+    <button class="tab-btn" data-tab="analyze">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>
+      Analyze
+    </button>
+    <button class="tab-btn" data-tab="export">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+      Export
+    </button>
+  </nav>
+
+  <!-- Tab Content Container -->
+  <div class="tab-content">
+
+    <!-- ==================== PICKER TAB ==================== -->
+    <div class="tab-pane active" id="tab-picker">
+
+      <!-- Color Field (SV Square) -->
+      <div class="color-field-wrapper">
+        <canvas id="colorField" width="360" height="200"></canvas>
+        <div class="field-cursor" id="fieldCursor"></div>
+      </div>
+
+      <!-- Sliders -->
+      <div class="sliders-section">
+        <div class="slider-row">
+          <div class="slider-label">H</div>
+          <div class="slider-track-wrap">
+            <canvas id="hueSlider" width="280" height="14"></canvas>
+            <div class="slider-thumb" id="hueThumb"></div>
+          </div>
+          <div class="slider-value" id="hueValue">0°</div>
+        </div>
+        <div class="slider-row">
+          <div class="slider-label">A</div>
+          <div class="slider-track-wrap">
+            <canvas id="alphaSlider" width="280" height="14"></canvas>
+            <div class="slider-thumb" id="alphaThumb"></div>
+          </div>
+          <div class="slider-value" id="alphaValue">100%</div>
+        </div>
+      </div>
+
+      <!-- Color Preview & Actions -->
+      <div class="color-preview-row">
+        <div class="color-swatch-large" id="colorSwatch">
+          <div class="swatch-inner" id="swatchInner"></div>
+        </div>
+        <div class="color-name-block">
+          <div class="color-name" id="colorName">Gold</div>
+          <div class="color-code-mini" id="colorCodeMini">#D4A853</div>
+        </div>
+        <div class="preview-actions">
+          <button class="action-btn primary" id="btnEyedropper" title="Pick color from screen">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m2 22 1-1h3l9-9"/><path d="M3 21v-3l9-9"/><path d="m15 6 3.4-3.4a2.1 2.1 0 1 1 3 3L18 9l.4.4a2.1 2.1 0 1 1-3 3l-3.8-3.8 1.4-1.4-.4-.4"/></svg>
+            Pick
+          </button>
+          <button class="action-btn secondary" id="btnPageColors" title="Colors from page">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9,22 9,12 15,12 15,22"/></svg>
+            Page
+          </button>
+        </div>
+      </div>
+
+      <!-- Color Format Tabs -->
+      <div class="format-tabs">
+        <button class="fmt-btn active" data-format="hex">HEX</button>
+        <button class="fmt-btn" data-format="rgb">RGB</button>
+        <button class="fmt-btn" data-format="hsl">HSL</button>
+        <button class="fmt-btn" data-format="hsv">HSV</button>
+        <button class="fmt-btn" data-format="cmyk">CMYK</button>
+      </div>
+
+      <!-- Color Values -->
+      <div class="color-values" id="colorValues">
+
+        <!-- HEX -->
+        <div class="format-display active" id="fmt-hex">
+          <div class="value-row">
+            <div class="value-field">
+              <label class="field-label">HEX</label>
+              <input type="text" class="value-input mono" id="hexInput" value="#D4A853" maxlength="9">
+            </div>
+            <button class="copy-btn" data-copy="hex" title="Copy HEX">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- RGB -->
+        <div class="format-display" id="fmt-rgb">
+          <div class="value-row triple">
+            <div class="value-field">
+              <label class="field-label">R</label>
+              <input type="number" class="value-input mono" id="rgbR" min="0" max="255" value="212">
+            </div>
+            <div class="value-field">
+              <label class="field-label">G</label>
+              <input type="number" class="value-input mono" id="rgbG" min="0" max="255" value="168">
+            </div>
+            <div class="value-field">
+              <label class="field-label">B</label>
+              <input type="number" class="value-input mono" id="rgbB" min="0" max="255" value="83">
+            </div>
+            <button class="copy-btn" data-copy="rgb" title="Copy RGB">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- HSL -->
+        <div class="format-display" id="fmt-hsl">
+          <div class="value-row triple">
+            <div class="value-field">
+              <label class="field-label">H°</label>
+              <input type="number" class="value-input mono" id="hslH" min="0" max="360" value="38">
+            </div>
+            <div class="value-field">
+              <label class="field-label">S%</label>
+              <input type="number" class="value-input mono" id="hslS" min="0" max="100" value="60">
+            </div>
+            <div class="value-field">
+              <label class="field-label">L%</label>
+              <input type="number" class="value-input mono" id="hslL" min="0" max="100" value="58">
+            </div>
+            <button class="copy-btn" data-copy="hsl" title="Copy HSL">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- HSV -->
+        <div class="format-display" id="fmt-hsv">
+          <div class="value-row triple">
+            <div class="value-field">
+              <label class="field-label">H°</label>
+              <input type="number" class="value-input mono" id="hsvH" min="0" max="360" value="38">
+            </div>
+            <div class="value-field">
+              <label class="field-label">S%</label>
+              <input type="number" class="value-input mono" id="hsvS" min="0" max="100" value="61">
+            </div>
+            <div class="value-field">
+              <label class="field-label">V%</label>
+              <input type="number" class="value-input mono" id="hsvV" min="0" max="100" value="83">
+            </div>
+            <button class="copy-btn" data-copy="hsv" title="Copy HSV">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- CMYK -->
+        <div class="format-display" id="fmt-cmyk">
+          <div class="value-row quad">
+            <div class="value-field">
+              <label class="field-label">C%</label>
+              <input type="number" class="value-input mono" id="cmykC" min="0" max="100" value="0">
+            </div>
+            <div class="value-field">
+              <label class="field-label">M%</label>
+              <input type="number" class="value-input mono" id="cmykM" min="0" max="100" value="21">
+            </div>
+            <div class="value-field">
+              <label class="field-label">Y%</label>
+              <input type="number" class="value-input mono" id="cmykY" min="0" max="100" value="61">
+            </div>
+            <div class="value-field">
+              <label class="field-label">K%</label>
+              <input type="number" class="value-input mono" id="cmykK" min="0" max="100" value="17">
+            </div>
+            <button class="copy-btn" data-copy="cmyk" title="Copy CMYK">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Color History -->
+      <div class="history-section">
+        <div class="section-header">
+          <span class="section-label">RECENT</span>
+          <button class="text-btn" id="btnClearHistory">Clear</button>
+        </div>
+        <div class="history-grid" id="historyGrid">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <!-- Toast notification -->
+      <div class="toast" id="toast">Copied!</div>
+
+    </div>
+
+    <!-- ==================== PALETTE TAB ==================== -->
+    <div class="tab-pane" id="tab-palette">
+      <div class="palette-source-preview">
+        <div class="source-swatch" id="paletteSwatch"></div>
+        <div class="source-info">
+          <div class="source-label">SOURCE COLOR</div>
+          <div class="source-hex" id="paletteSourceHex">#D4A853</div>
+        </div>
+        <button class="action-btn primary small" id="btnPickForPalette">Change</button>
+      </div>
+
+      <div class="harmony-type-tabs">
+        <button class="harmony-btn active" data-harmony="complementary">Comp.</button>
+        <button class="harmony-btn" data-harmony="analogous">Analog.</button>
+        <button class="harmony-btn" data-harmony="triadic">Triadic</button>
+        <button class="harmony-btn" data-harmony="split">Split</button>
+        <button class="harmony-btn" data-harmony="square">Square</button>
+        <button class="harmony-btn" data-harmony="tetradic">Tetrad.</button>
+      </div>
+
+      <div class="harmony-display" id="harmonyDisplay">
+        <!-- Palette swatches populated by JS -->
+      </div>
+
+      <div class="shades-section">
+        <div class="section-header">
+          <span class="section-label">TINTS & SHADES</span>
+        </div>
+        <div class="shades-row" id="shadesRow"></div>
+      </div>
+
+      <div class="page-colors-section" id="pageColorsSection">
+        <div class="section-header">
+          <span class="section-label">PAGE COLORS</span>
+          <button class="text-btn" id="btnExtractPage">Extract</button>
+        </div>
+        <div class="page-colors-grid" id="pageColorsGrid">
+          <div class="empty-state-mini">Click Extract to scan the current page</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== GRADIENT TAB ==================== -->
+    <div class="tab-pane" id="tab-gradient">
+      <div class="gradient-preview-wrapper">
+        <div class="gradient-preview" id="gradientPreview"></div>
+        <div class="gradient-stops-track" id="gradientStopsTrack">
+          <!-- Stops will be added here -->
+        </div>
+      </div>
+
+      <div class="gradient-controls">
+        <div class="gradient-type-row">
+          <label class="field-label">TYPE</label>
+          <div class="seg-control">
+            <button class="seg-btn active" data-gtype="linear">Linear</button>
+            <button class="seg-btn" data-gtype="radial">Radial</button>
+            <button class="seg-btn" data-gtype="conic">Conic</button>
+          </div>
+          <div class="angle-control" id="angleControl">
+            <input type="number" id="gradientAngle" min="0" max="360" value="90" class="value-input mono small">
+            <label class="field-label">°</label>
+          </div>
+        </div>
+
+        <div class="gradient-stops-list" id="gradientStopsList">
+          <!-- Stop items populated by JS -->
+        </div>
+
+        <button class="action-btn secondary full-width" id="btnAddStop">+ Add Color Stop</button>
+      </div>
+
+      <div class="gradient-output">
+        <div class="section-header">
+          <span class="section-label">CSS OUTPUT</span>
+          <button class="copy-btn inline" id="btnCopyGradient">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            Copy
+          </button>
+        </div>
+        <div class="code-block" id="gradientCSS">background: linear-gradient(90deg, #D4A853 0%, #6B3FA0 100%);</div>
+      </div>
+    </div>
+
+    <!-- ==================== ANALYZE TAB ==================== -->
+    <div class="tab-pane" id="tab-analyze">
+
+      <!-- Contrast Checker -->
+      <div class="analyze-section">
+        <div class="section-header">
+          <span class="section-label">WCAG CONTRAST CHECKER</span>
+        </div>
+        <div class="contrast-row">
+          <div class="contrast-color-block">
+            <div class="contrast-swatch" id="contrastFgSwatch"></div>
+            <label class="field-label">Foreground</label>
+            <input type="text" class="value-input mono small" id="contrastFgInput" value="#FFFFFF">
+          </div>
+          <div class="contrast-ratio-block">
+            <div class="ratio-value" id="contrastRatio">—</div>
+            <div class="ratio-label">ratio</div>
+          </div>
+          <div class="contrast-color-block">
+            <div class="contrast-swatch" id="contrastBgSwatch"></div>
+            <label class="field-label">Background</label>
+            <input type="text" class="value-input mono small" id="contrastBgInput" value="#D4A853">
+          </div>
+        </div>
+        <div class="wcag-badges" id="wcagBadges">
+          <div class="wcag-badge" id="badge-aa-normal">
+            <span class="badge-level">AA</span>
+            <span class="badge-size">Normal</span>
+            <span class="badge-status">—</span>
+          </div>
+          <div class="wcag-badge" id="badge-aa-large">
+            <span class="badge-level">AA</span>
+            <span class="badge-size">Large</span>
+            <span class="badge-status">—</span>
+          </div>
+          <div class="wcag-badge" id="badge-aaa-normal">
+            <span class="badge-level">AAA</span>
+            <span class="badge-size">Normal</span>
+            <span class="badge-status">—</span>
+          </div>
+          <div class="wcag-badge" id="badge-aaa-large">
+            <span class="badge-level">AAA</span>
+            <span class="badge-size">Large</span>
+            <span class="badge-status">—</span>
+          </div>
+        </div>
+        <div class="contrast-preview" id="contrastPreview">
+          <div class="preview-text-sm" id="previewTextSm">Aa — Normal text sample</div>
+          <div class="preview-text-lg" id="previewTextLg">Aa Large</div>
+        </div>
+      </div>
+
+      <!-- Color Blindness Simulator -->
+      <div class="analyze-section">
+        <div class="section-header">
+          <span class="section-label">COLOR BLINDNESS SIMULATOR</span>
+        </div>
+        <div class="blindness-grid" id="blindnessGrid">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <!-- Color Details -->
+      <div class="analyze-section">
+        <div class="section-header">
+          <span class="section-label">COLOR TEMPERATURE</span>
+        </div>
+        <div class="temp-display" id="tempDisplay">
+          <div class="temp-bar-wrap">
+            <div class="temp-bar" id="tempBar"></div>
+            <div class="temp-indicator" id="tempIndicator"></div>
+          </div>
+          <div class="temp-labels">
+            <span>Warm</span>
+            <span>Neutral</span>
+            <span>Cool</span>
+          </div>
+          <div class="temp-value" id="tempValue">Warm Golden</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== EXPORT TAB ==================== -->
+    <div class="tab-pane" id="tab-export">
+
+      <div class="export-format-tabs">
+        <button class="efmt-btn active" data-efmt="css">CSS Vars</button>
+        <button class="efmt-btn" data-efmt="tailwind">Tailwind</button>
+        <button class="efmt-btn" data-efmt="scss">SCSS</button>
+        <button class="efmt-btn" data-efmt="json">JSON</button>
+        <button class="efmt-btn" data-efmt="sketch">Sketch/Figma</button>
+      </div>
+
+      <div class="export-options">
+        <div class="export-option-row">
+          <label class="field-label">EXPORT FROM</label>
+          <div class="seg-control">
+            <button class="seg-btn active" data-esrc="current">Current</button>
+            <button class="seg-btn" data-esrc="history">History</button>
+            <button class="seg-btn" data-esrc="palette">Palette</button>
+          </div>
+        </div>
+        <div class="export-option-row">
+          <label class="field-label">VARIABLE NAME</label>
+          <input type="text" class="value-input" id="exportVarName" value="brand-gold" placeholder="variable-name">
+        </div>
+      </div>
+
+      <div class="export-output">
+        <div class="section-header">
+          <button class="copy-btn inline" id="btnCopyExport">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            Copy All
+          </button>
+          <button class="copy-btn inline" id="btnDownloadExport">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Download
+          </button>
+        </div>
+        <pre class="code-block export-code" id="exportCode"></pre>
+      </div>
+
+    </div>
+
+  </div><!-- end .tab-content -->
+
+  <script src="popup.js"></script>
+</body>
+</html>

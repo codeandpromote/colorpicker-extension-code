@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Icon Generator — Best Color Picker</title>
+  <style>
+    body { font-family: sans-serif; padding: 20px; background: #111; color: #eee; }
+    canvas { display: block; margin: 10px 0; image-rendering: pixelated; }
+    button { padding: 10px 20px; background: #D4A853; border: none; color: #000; font-weight: bold; cursor: pointer; border-radius: 5px; margin: 5px; }
+    .instructions { background: #222; padding: 15px; border-radius: 8px; margin-bottom: 20px; font-size: 13px; line-height: 1.6; }
+    .icon-set { display: flex; gap: 20px; flex-wrap: wrap; align-items: flex-end; margin: 20px 0; }
+    .icon-item { text-align: center; }
+    .icon-item span { display: block; font-size: 11px; color: #888; margin-top: 4px; }
+  </style>
+</head>
+<body>
+  <h2 style="color:#D4A853">Best Color Picker — Icon Generator</h2>
+  <div class="instructions">
+    <strong>Instructions:</strong><br>
+    1. Click "Generate All Icons" below<br>
+    2. Four download links will appear — click each to download the PNG files<br>
+    3. Move them into the <code>icons/</code> folder of the extension<br>
+    4. The files should be named: icon16.png, icon32.png, icon48.png, icon128.png
+  </div>
+
+  <button onclick="generateAll()">Generate All Icons</button>
+
+  <div class="icon-set" id="iconSet"></div>
+  <div id="downloadLinks"></div>
+
+  <script>
+    function drawIcon(canvas, size) {
+      const ctx = canvas.getContext('2d');
+      canvas.width = size;
+      canvas.height = size;
+
+      const s = size;
+      const cx = s / 2;
+      const cy = s / 2;
+      const r = s * 0.48;
+
+      // Background circle with gradient
+      const bgGrad = ctx.createRadialGradient(cx, cy * 0.8, 0, cx, cy, r);
+      bgGrad.addColorStop(0, '#1A1028');
+      bgGrad.addColorStop(1, '#06060F');
+
+      ctx.beginPath();
+      ctx.arc(cx, cy, r, 0, Math.PI * 2);
+      ctx.fillStyle = bgGrad;
+      ctx.fill();
+
+      // Outer ring glow
+      const ringGrad = ctx.createLinearGradient(0, 0, s, s);
+      ringGrad.addColorStop(0, '#F5C842');
+      ringGrad.addColorStop(0.5, '#D4A853');
+      ringGrad.addColorStop(1, '#C9843A');
+
+      ctx.beginPath();
+      ctx.arc(cx, cy, r, 0, Math.PI * 2);
+      ctx.strokeStyle = ringGrad;
+      ctx.lineWidth = size > 32 ? 2.5 : 1.5;
+      ctx.stroke();
+
+      if (size >= 32) {
+        // Draw a color wheel / dropper icon
+        // Color wheel segments
+        const segCount = 6;
+        const segColors = ['#FF4444', '#FF9900', '#FFDD00', '#44DD44', '#4466FF', '#DD44DD'];
+        const innerR = r * 0.38;
+        const outerR = r * 0.75;
+
+        for (let i = 0; i < segCount; i++) {
+          const startAngle = (i / segCount) * Math.PI * 2 - Math.PI / 2;
+          const endAngle = ((i + 1) / segCount) * Math.PI * 2 - Math.PI / 2;
+
+          ctx.beginPath();
+          ctx.moveTo(cx + innerR * Math.cos(startAngle), cy + innerR * Math.sin(startAngle));
+          ctx.arc(cx, cy, outerR, startAngle, endAngle);
+          ctx.arc(cx, cy, innerR, endAngle, startAngle, true);
+          ctx.closePath();
+          ctx.fillStyle = segColors[i];
+          ctx.fill();
+        }
+
+        // Center circle (gold)
+        const centerGrad = ctx.createRadialGradient(cx - innerR * 0.15, cy - innerR * 0.15, 0, cx, cy, innerR * 0.9);
+        centerGrad.addColorStop(0, '#FFF0A0');
+        centerGrad.addColorStop(0.5, '#F5C842');
+        centerGrad.addColorStop(1, '#C9843A');
+
+        ctx.beginPath();
+        ctx.arc(cx, cy, innerR * 0.85, 0, Math.PI * 2);
+        ctx.fillStyle = centerGrad;
+        ctx.fill();
+
+        // Small dropper icon in center (for larger sizes)
+        if (size >= 48) {
+          const dr = innerR * 0.4;
+          // Dropper body
+          ctx.save();
+          ctx.translate(cx, cy);
+          ctx.rotate(Math.PI / 4);
+          // Dropper barrel
+          ctx.fillStyle = '#06060F';
+          ctx.fillRect(-dr * 0.2, -dr * 0.9, dr * 0.4, dr * 1.2);
+          // Dropper tip
+          ctx.beginPath();
+          ctx.moveTo(-dr * 0.2, dr * 0.3);
+          ctx.lineTo(dr * 0.2, dr * 0.3);
+          ctx.lineTo(0, dr * 0.75);
+          ctx.closePath();
+          ctx.fill();
+          ctx.restore();
+        }
+
+      } else {
+        // Simplified icon for 16px
+        // Color dot
+        ctx.beginPath();
+        ctx.arc(cx, cy, r * 0.55, 0, Math.PI * 2);
+        ctx.fillStyle = '#D4A853';
+        ctx.fill();
+
+        ctx.beginPath();
+        ctx.arc(cx, cy, r * 0.3, 0, Math.PI * 2);
+        ctx.fillStyle = '#06060F';
+        ctx.fill();
+      }
+    }
+
+    function generateAll() {
+      const sizes = [16, 32, 48, 128];
+      const container = document.getElementById('iconSet');
+      const linksContainer = document.getElementById('downloadLinks');
+      container.innerHTML = '';
+      linksContainer.innerHTML = '<h3 style="color:#D4A853">Download Icons:</h3>';
+
+      sizes.forEach(size => {
+        const canvas = document.createElement('canvas');
+        drawIcon(canvas, size);
+
+        const item = document.createElement('div');
+        item.className = 'icon-item';
+        const displayCanvas = document.createElement('canvas');
+        displayCanvas.width = size;
+        displayCanvas.height = size;
+        displayCanvas.style.width = Math.max(size, 64) + 'px';
+        displayCanvas.style.height = Math.max(size, 64) + 'px';
+        displayCanvas.style.imageRendering = size < 64 ? 'pixelated' : 'auto';
+        displayCanvas.style.background = '#333';
+        displayCanvas.style.borderRadius = '8px';
+        const dCtx = displayCanvas.getContext('2d');
+        dCtx.drawImage(canvas, 0, 0);
+        item.appendChild(displayCanvas);
+        const label = document.createElement('span');
+        label.textContent = size + 'x' + size;
+        item.appendChild(label);
+        container.appendChild(item);
+
+        // Download link
+        canvas.toBlob(blob => {
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = `icon${size}.png`;
+          a.textContent = `Download icon${size}.png`;
+          a.style.cssText = 'display:block;padding:8px 16px;background:#222;color:#D4A853;text-decoration:none;border-radius:5px;margin:4px 0;font-size:13px;border:1px solid #D4A85340';
+          linksContainer.appendChild(a);
+        }, 'image/png');
+      });
+    }
+
+    // Auto-generate on load
+    window.onload = generateAll;
+  </script>
+</body>
+</html>
